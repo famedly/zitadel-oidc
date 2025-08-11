@@ -114,6 +114,14 @@ func (m *MockConfiguration) CheckSessionIframe() *op.Endpoint {
 	return ret0
 }
 
+// CheckSessionIframe mocks base method.
+func (m *MockConfiguration) RegistrationEndpoint() *op.Endpoint {
+	m.ctrl.T.Helper()
+	ret := m.ctrl.Call(m, "RegistrationEndpoint")
+	ret0, _ := ret[0].(*op.Endpoint)
+	return ret0
+}
+
 // CheckSessionIframe indicates an expected call of CheckSessionIframe.
 func (mr *MockConfigurationMockRecorder) CheckSessionIframe() *gomock.Call {
 	mr.mock.ctrl.T.Helper()

@@ -54,6 +54,9 @@ type RelyingParty interface {
 	// GetEndSessionEndpoint returns the endpoint to sign out on a IDP
 	GetEndSessionEndpoint() string
 
+	// GetRegistrationEndpoint returns the endpoint to register a client dynamically
+	GetRegistrationEndpoint() string
+
 	// GetRevokeEndpoint returns the endpoint to revoke a specific token
 	GetRevokeEndpoint() string
 
@@ -149,6 +152,10 @@ func (rp *relyingParty) GetDeviceAuthorizationEndpoint() string {
 
 func (rp *relyingParty) GetEndSessionEndpoint() string {
 	return rp.endpoints.EndSessionURL
+}
+
+func (rp *relyingParty) GetRegistrationEndpoint() string {
+	return rp.endpoints.RegistrationURL
 }
 
 func (rp *relyingParty) GetRevokeEndpoint() string {
@@ -661,6 +668,7 @@ type Endpoints struct {
 	EndSessionURL          string
 	RevokeURL              string
 	DeviceAuthorizationURL string
+	RegistrationURL        string
 }
 
 func GetEndpoints(discoveryConfig *oidc.DiscoveryConfiguration) Endpoints {

@@ -455,3 +455,7 @@ func (s *LegacyServer) EndSession(ctx context.Context, r *Request[oidc.EndSessio
 	}
 	return NewRedirect(redirect), nil
 }
+
+func (s *LegacyServer) RegisterClient(ctx context.Context, r *Request[oidc.RegistrationRequest]) (*Response, error) {
+	return nil, unimplementedError(r)
+}

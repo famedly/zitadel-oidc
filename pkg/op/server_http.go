@@ -2,6 +2,7 @@ package op
 
 import (
 	"context"
+	"encoding/json"
 	"log/slog"
 	"net/http"
 	"net/url"
@@ -120,6 +121,7 @@ func (s *webServer) createRouter() {
 	s.endpointRoute(s.endpoints.Revocation, s.withClient(s.revocationHandler))
 	s.endpointRoute(s.endpoints.EndSession, s.endSessionHandler)
 	s.endpointRoute(s.endpoints.JwksURI, simpleHandler(s, s.server.Keys))
+	s.endpointRoute(s.endpoints.Registration, s.clientRegistrationHandler)
 }
 
 func (s *webServer) endpointRoute(e *Endpoint, hf http.HandlerFunc) {
@@ -136,6 +138,26 @@ func (s *webServer) endpointRoute(e *Endpoint, hf http.HandlerFunc) {
 }
 
 type clientHandler func(w http.ResponseWriter, r *http.Request, client Client)
+
+func (s *webServer) clientRegistrationHandler(w http.ResponseWriter, r *http.Request) {
+	if r.Method != http.MethodPost {
+		http.Error(w, "method not allowed", http.StatusMethodNotAllowed)
+		return
+	}
+
+	var request oidc.RegistrationRequest
+	if err := json.NewDecoder(r.Body).Decode(&request); err != nil {
+		WriteError(w, r, err, s.getLogger(r.Context()))
+		return
+	}
+
+	resp, err := s.server.RegisterClient(r.Context(), newRequest(r, &request))
+	if err != nil {
+		WriteError(w, r, err, s.getLogger(r.Context()))
+		return
+	}
+	resp.writeOut(w)
+}
 
 func (s *webServer) withClient(handler clientHandler) http.HandlerFunc {
 	return func(w http.ResponseWriter, r *http.Request) {

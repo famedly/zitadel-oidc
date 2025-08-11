@@ -144,6 +144,11 @@ type Server interface {
 	// There are no response requirements. Data may remain empty.
 	EndSession(context.Context, *Request[oidc.EndSessionRequest]) (*Redirect, error)
 
+	// RegisterClient handles dynamic client registration requests.
+	// https://openid.net/specs/openid-connect-registration-1_0.html
+	// The recommended Response Data type is a JSON object with client metadata.
+	RegisterClient(context.Context, *Request[oidc.RegistrationRequest]) (*Response, error)
+
 	// mustImpl forces implementations to embed the UnimplementedServer for forward
 	// compatibility with the interface.
 	mustImpl()
@@ -346,5 +351,9 @@ func (UnimplementedServer) Revocation(ctx context.Context, r *ClientRequest[oidc
 }
 
 func (UnimplementedServer) EndSession(ctx context.Context, r *Request[oidc.EndSessionRequest]) (*Redirect, error) {
+	return nil, unimplementedError(r)
+}
+
+func (UnimplementedServer) RegisterClient(ctx context.Context, r *Request[oidc.RegistrationRequest]) (*Response, error) {
 	return nil, unimplementedError(r)
 }

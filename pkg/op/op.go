@@ -184,6 +184,7 @@ type Endpoints struct {
 	CheckSessionIframe  *Endpoint
 	JwksURI             *Endpoint
 	DeviceAuthorization *Endpoint
+	Registration        *Endpoint
 }
 
 // NewOpenIDProvider creates a provider. The provider provides (with HttpHandler())
@@ -345,6 +346,10 @@ func (o *Provider) CheckSessionIframe() *Endpoint {
 
 func (o *Provider) KeysEndpoint() *Endpoint {
 	return o.endpoints.JwksURI
+}
+
+func (o *Provider) RegistrationEndpoint() *Endpoint {
+	return o.endpoints.Registration
 }
 
 func (o *Provider) AuthMethodPostSupported() bool {
